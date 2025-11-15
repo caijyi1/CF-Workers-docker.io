@@ -507,6 +507,13 @@ export default {
 					'Cache-Control': 'max-age=0'
 				}
 			};
+			// 从环境变量获取用户名密码
+			const username = env.DOCKER_USERNAME || "";
+			const password = env.DOCKER_PASSWORD || "";
+			if (username && password) {
+			 const base64 = btoa(`${username}:${password}`);
+			 token_parameter.headers['Authorization'] = `Basic ${base64}`;
+			}
 			let token_url = auth_url + url.pathname + url.search;
 			return fetch(new Request(token_url, request), token_parameter);
 		}
